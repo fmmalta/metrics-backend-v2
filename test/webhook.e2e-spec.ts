@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
@@ -186,7 +185,10 @@ describe('WebhookController (e2e)', () => {
     });
 
     it('should reject webhook with invalid signature', async () => {
-      const wrongSignature = createSignature(JSON.stringify(samplePayload), 'wrong-secret');
+      const wrongSignature = createSignature(
+        JSON.stringify(samplePayload),
+        'wrong-secret',
+      );
 
       return request(app.getHttpServer())
         .post('/webhooks/meta')
@@ -290,7 +292,9 @@ describe('WebhookController (e2e)', () => {
       const payloadString = JSON.stringify(samplePayload);
       const signature = createSignature(payloadString, appSecret);
 
-      mockWebhookEventRepository.save.mockRejectedValue(new Error('Database error'));
+      mockWebhookEventRepository.save.mockRejectedValue(
+        new Error('Database error'),
+      );
 
       const response = await request(app.getHttpServer())
         .post('/webhooks/meta')

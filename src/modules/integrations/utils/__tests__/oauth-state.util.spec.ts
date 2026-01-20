@@ -86,7 +86,9 @@ describe('OAuth State Utilities', () => {
         timestamp: Date.now(),
         nonce: 'fake-nonce',
       };
-      const tamperedData = Buffer.from(JSON.stringify(tamperedPayload)).toString('base64url');
+      const tamperedData = Buffer.from(
+        JSON.stringify(tamperedPayload),
+      ).toString('base64url');
       const tamperedState = `${tamperedData}.${signature}`;
 
       const result = validateOAuthState(tamperedState);
@@ -104,7 +106,9 @@ describe('OAuth State Utilities', () => {
         timestamp: Date.now() - 11 * 60 * 1000, // 11 minutes ago
         nonce: 'test-nonce',
       };
-      const data = Buffer.from(JSON.stringify(expiredPayload)).toString('base64url');
+      const data = Buffer.from(JSON.stringify(expiredPayload)).toString(
+        'base64url',
+      );
       const signature = createHmac('sha256', process.env.ENCRYPTION_KEY!)
         .update(data)
         .digest('hex');
@@ -125,7 +129,9 @@ describe('OAuth State Utilities', () => {
         timestamp: Date.now() - 5 * 60 * 1000, // 5 minutes ago
         nonce: 'test-nonce',
       };
-      const data = Buffer.from(JSON.stringify(validPayload)).toString('base64url');
+      const data = Buffer.from(JSON.stringify(validPayload)).toString(
+        'base64url',
+      );
       const signature = createHmac('sha256', process.env.ENCRYPTION_KEY!)
         .update(data)
         .digest('hex');
@@ -178,7 +184,11 @@ describe('OAuth State Utilities', () => {
       const differentSecret = 'different-secret';
       const signature = `sha256=${createHmac('sha256', originalSecret).update(payload).digest('hex')}`;
 
-      const result = validateWebhookSignature(payload, signature, differentSecret);
+      const result = validateWebhookSignature(
+        payload,
+        signature,
+        differentSecret,
+      );
 
       expect(result).toBe(false);
     });
@@ -189,7 +199,11 @@ describe('OAuth State Utilities', () => {
       const secret = 'webhook-secret';
       const signature = `sha256=${createHmac('sha256', secret).update(originalPayload).digest('hex')}`;
 
-      const result = validateWebhookSignature(tamperedPayload, signature, secret);
+      const result = validateWebhookSignature(
+        tamperedPayload,
+        signature,
+        secret,
+      );
 
       expect(result).toBe(false);
     });
@@ -197,7 +211,9 @@ describe('OAuth State Utilities', () => {
     it('should handle signature without sha256= prefix', () => {
       const payload = '{"test": "data"}';
       const secret = 'webhook-secret';
-      const signature = createHmac('sha256', secret).update(payload).digest('hex');
+      const signature = createHmac('sha256', secret)
+        .update(payload)
+        .digest('hex');
 
       const result = validateWebhookSignature(payload, signature, secret);
 

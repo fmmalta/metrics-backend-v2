@@ -9,6 +9,9 @@ import { CommonModule } from './common/common.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { IntegrationsModule } from './modules/integrations/integrations.module';
 import { InboxModule } from './modules/inbox/inbox.module';
+import { WorkspacesModule } from './modules/workspaces/workspaces.module';
+import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './modules/auth/auth.module';
 import databaseConfig from './config/database.config';
 
 @Module({
@@ -43,6 +46,9 @@ import databaseConfig from './config/database.config';
     AnalyticsModule,
     IntegrationsModule,
     InboxModule,
+    WorkspacesModule,
+    UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
